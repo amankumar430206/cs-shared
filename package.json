@@ -1,6 +1,6 @@
 {
   "name": "@castadi/shared",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "description": "Platform-neutral CASTADI types, zod schemas, design tokens, API client and react-query hooks shared by cs-mobile (and later cs-web).",
   "packageManager": "yarn@1.22.22",
