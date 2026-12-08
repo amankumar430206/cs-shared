@@ -96,6 +96,7 @@ export function useRegisterScreenMutation() {
 export interface QuickRegisterScreenInput {
   screenName: string;
   categoryCode: string;
+  vehicleType?: string;
   city: string;
   state: string;
   pricePerDay: number;
@@ -249,6 +250,8 @@ export interface ScreenSearchFilters {
   pincode?: string;
   /** One venue code or several, comma-separated. */
   categoryCode?: string;
+  /** Transit Media vehicle type(s), comma-separated. */
+  vehicleType?: string;
   /** Comma-separated lists (see types/screenListing.ts). */
   locationCategory?: string;
   audience?: string;
@@ -267,7 +270,7 @@ export interface ScreenSearchFilters {
   lng?: string;
   radiusKm?: string;
   sort?: string;
-  /** "only" = screens with a vehicle plate (cabs, autos); "exclude" = everything else. */
+  /** "only" = Transit Media screens; "exclude" = everything else. */
   vehicle?: "only" | "exclude";
   area?: string;
   /** Venue code(s), comma-separated, to leave out. */
@@ -352,7 +355,8 @@ export function useApproveScreenMutation() {
 
 export interface BulkRegisterCabsPayload {
   template: {
-    categoryCode: string;
+    /** The vehicle every screen in the batch rides on. */
+    vehicleType: string;
     screenSize: string;
     resolution: string;
     os: string;

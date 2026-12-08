@@ -17,12 +17,20 @@ export type ScreenVerificationStatus = "PENDING" | "UNDER_REVIEW" | "ACTIVE" | "
 // button and the edit page's own guard can't drift apart the way they used
 // to as two separately-hardcoded copies.
 // UNDER_REVIEW included (mirrors cs-web / cs-api's UPDATABLE_STATUSES): editing mid-review updates the pending submission.
+// Transit Media: one category (TRANSIT_MEDIA) for every screen that moves;
+// the vehicle is metadata. Mirrors cs-api's TRANSIT_VEHICLE_TYPES.
+export const TRANSIT_CATEGORY_CODE = "TRANSIT_MEDIA";
+export const TRANSIT_VEHICLE_TYPES = ["CAB", "AUTO_RICKSHAW", "E_RICKSHAW", "BUS", "OTHER"] as const;
+export type TransitVehicleType = (typeof TRANSIT_VEHICLE_TYPES)[number];
+
 export const EDITABLE_SCREEN_STATUSES: ScreenVerificationStatus[] = ["PENDING", "REJECTED", "ACTIVE", "UNDER_REVIEW"];
 
 export interface Screen extends ScreenListingDetails {
   id: string;
   screenName: string;
   categoryId: string;
+  /** Transit Media only: what the screen rides on (cs-api 20260101000172); null for every other category. */
+  vehicleType?: TransitVehicleType | null;
   screenSize: string;
   resolution: string;
   /** As-mounted shape — null when the resolution was never parseable (e.g. quick-registered screens). */
@@ -158,6 +166,8 @@ export interface DiscoveryScreen extends ScreenListingDetails {
   id: string;
   screenName: string;
   categoryId: string;
+  /** Transit Media only: what the screen rides on (cs-api 20260101000172); null for every other category. */
+  vehicleType?: TransitVehicleType | null;
   screenSize: string;
   resolution: string;
   /** As-mounted shape — null when the resolution was never parseable (e.g. quick-registered screens). */

@@ -25,6 +25,8 @@ const optionalCapacity = z
 export const screenFormSchema = z.object({
   screenName: z.string().min(2, "Enter a screen name").max(160),
   categoryCode: z.string().min(1, "Select a category"),
+  // Required when the category is Transit Media (checked below).
+  vehicleType: z.string().optional(),
   screenSize: z.string().min(1, "Enter a screen size").max(40),
   resolution: z.string().min(1, "Enter a resolution").max(40),
   // Optional so older forms keep working — cs-api derives it from the
@@ -71,6 +73,10 @@ export const screenFormSchema = z.object({
   .refine((data) => data.operatingHoursStart < data.operatingHoursEnd, {
     message: "End time must be after start time",
     path: ["operatingHoursEnd"],
+  })
+  .refine((data) => data.categoryCode !== "TRANSIT_MEDIA" || !!data.vehicleType, {
+    message: "Select the vehicle type",
+    path: ["vehicleType"],
   });
 
 // RHF is typed with the pre-coercion input shape (native inputs always
