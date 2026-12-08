@@ -955,11 +955,11 @@
   },
   "cabs": {
     "tabScreens": "स्क्रीन",
-    "tabCabs": "कैब और ऑटो",
-    "title": "शहर के हिसाब से कैब और ऑटो",
-    "intro": "कैब और ऑटो पर एक ही विज्ञापन चलता है, इसलिए हम इन्हें शहर के हिसाब से जोड़कर दिखाते हैं। हर जगह कितने चाहिए यह चुनें, या सटीक वाहन खुद चुनें।",
+    "tabCabs": "ट्रांज़िट मीडिया",
+    "title": "जगह के हिसाब से ट्रांज़िट मीडिया",
+    "intro": "कैब, ऑटो और दूसरे वाहनों की स्क्रीन पर एक ही विज्ञापन चलता है, इसलिए हम इन्हें जगह के हिसाब से जोड़कर दिखाते हैं। हर जगह कितने चाहिए यह चुनें, या सटीक वाहन खुद चुनें।",
     "searchPlaceholder": "शहर या राज्य खोजें",
-    "anyType": "कैब और ऑटो",
+    "anyType": "सभी वाहन",
     "typeCab": "कैब",
     "typeAuto": "ऑटो",
     "allStates": "सभी राज्य",
@@ -973,7 +973,7 @@
     "sortName": "नाम",
     "clear": "फ़िल्टर हटाएँ",
     "places": "{count, plural, one {# जगह} other {# जगहें}}",
-    "noPlaces": "इन फ़िल्टर से कोई कैब या ऑटो नहीं मिला।",
+    "noPlaces": "इन फ़िल्टर से कोई ट्रांज़िट मीडिया नहीं मिला।",
     "noPlacesHint": "कोई दूसरा शहर या ज़्यादा कीमत आज़माएँ।",
     "cabCount": "{count, plural, one {# वाहन} other {# वाहन}}",
     "liveCount": "{count} अभी चल रहे",
@@ -1009,14 +1009,32 @@
     "added": "{count, plural, one {# वाहन} other {# वाहन}} आपके चयन में जोड़े गए",
     "addFailed": "आपके वाहन लोड नहीं हो सके। फिर कोशिश करें।",
     "loadingPlan": "वाहन खोज रहे हैं",
-    "stripTitle": "यहाँ के कैब और ऑटो",
+    "stripTitle": "यहाँ आस-पास ट्रांज़िट मीडिया",
     "stripHint": "एक-एक करके नहीं, शहर के समूह में दिखाए गए हैं।",
-    "stripSeeAll": "सभी कैब और ऑटो देखें",
+    "stripSeeAll": "सारा ट्रांज़िट मीडिया देखें",
     "stripBook": "चुनें",
     "vehicleCab": "कैब",
     "vehicleAuto": "ऑटो",
     "typeCabCount": "{count, plural, one {# कैब} other {# कैब}}",
-    "typeAutoCount": "{count, plural, one {# ऑटो} other {# ऑटो}}"
+    "typeAutoCount": "{count, plural, one {# ऑटो} other {# ऑटो}}",
+    "vehicleType": {
+      "CAB": "कैब",
+      "AUTO_RICKSHAW": "ऑटो",
+      "E_RICKSHAW": "ई-रिक्शा",
+      "BUS": "बस",
+      "OTHER": "दूसरा वाहन"
+    },
+    "vehicleTypePlural": {
+      "CAB": "कैब",
+      "AUTO_RICKSHAW": "ऑटो",
+      "E_RICKSHAW": "ई-रिक्शा",
+      "BUS": "बसें",
+      "OTHER": "दूसरे वाहन"
+    },
+    "typeCount": "{type}: {count}",
+    "otherArea": "दूसरी जगहें",
+    "vehicleTypeLabel": "वाहन का प्रकार",
+    "vehicleTypePlaceholder": "वाहन का प्रकार चुनें"
   },
   "coupons": {
     "preview": {
