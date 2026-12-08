@@ -268,6 +268,7 @@ type BankDetailsFormValues = z.infer<typeof bankDetailsSchema>;
 declare const screenFormSchema: z.ZodObject<{
     screenName: z.ZodString;
     categoryCode: z.ZodString;
+    vehicleType: z.ZodOptional<z.ZodString>;
     screenSize: z.ZodString;
     resolution: z.ZodString;
     orientation: z.ZodOptional<z.ZodEnum<{

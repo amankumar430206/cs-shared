@@ -956,11 +956,11 @@ var en_default = {
   },
   cabs: {
     tabScreens: "Screens",
-    tabCabs: "Cabs & Autos",
-    title: "Cabs & autos by place",
-    intro: "Cabs and autos carry the same ad, so we group them by city. Choose how many you want in each place, or pick the exact ones.",
+    tabCabs: "Transit Media",
+    title: "Transit media by place",
+    intro: "Screens on cabs, autos and other vehicles carry the same ad, so we group them by place. Choose how many you want in each place, or pick the exact ones.",
     searchPlaceholder: "Search a city or state",
-    anyType: "Cabs and autos",
+    anyType: "All vehicles",
     typeCab: "Cabs",
     typeAuto: "Autos",
     allStates: "All states",
@@ -974,7 +974,7 @@ var en_default = {
     sortName: "Name",
     clear: "Clear filters",
     places: "{count, plural, one {# place} other {# places}}",
-    noPlaces: "No cabs or autos match these filters.",
+    noPlaces: "No transit media matches these filters.",
     noPlacesHint: "Try a different city or a higher price.",
     cabCount: "{count, plural, one {# vehicle} other {# vehicles}}",
     liveCount: "{count} running now",
@@ -1010,14 +1010,32 @@ var en_default = {
     added: "{count, plural, one {# vehicle} other {# vehicles}} added to your selection",
     addFailed: "Could not load your vehicles. Try again.",
     loadingPlan: "Finding vehicles",
-    stripTitle: "Cabs & autos near here",
+    stripTitle: "Transit media near here",
     stripHint: "Shown as groups by city instead of one by one.",
-    stripSeeAll: "See all cabs & autos",
+    stripSeeAll: "See all transit media",
     stripBook: "Choose",
     vehicleCab: "Cab",
     vehicleAuto: "Auto",
     typeCabCount: "{count, plural, one {# cab} other {# cabs}}",
-    typeAutoCount: "{count, plural, one {# auto} other {# autos}}"
+    typeAutoCount: "{count, plural, one {# auto} other {# autos}}",
+    vehicleType: {
+      CAB: "Cab",
+      AUTO_RICKSHAW: "Auto",
+      E_RICKSHAW: "E-rickshaw",
+      BUS: "Bus",
+      OTHER: "Other vehicle"
+    },
+    vehicleTypePlural: {
+      CAB: "Cabs",
+      AUTO_RICKSHAW: "Autos",
+      E_RICKSHAW: "E-rickshaws",
+      BUS: "Buses",
+      OTHER: "Other vehicles"
+    },
+    typeCount: "{type}: {count}",
+    otherArea: "Other locations",
+    vehicleTypeLabel: "Vehicle type",
+    vehicleTypePlaceholder: "Select the vehicle type"
   },
   coupons: {
     preview: {
@@ -2097,11 +2115,11 @@ var hi_default = {
   },
   cabs: {
     tabScreens: "\u0938\u094D\u0915\u094D\u0930\u0940\u0928",
-    tabCabs: "\u0915\u0948\u092C \u0914\u0930 \u0911\u091F\u094B",
-    title: "\u0936\u0939\u0930 \u0915\u0947 \u0939\u093F\u0938\u093E\u092C \u0938\u0947 \u0915\u0948\u092C \u0914\u0930 \u0911\u091F\u094B",
-    intro: "\u0915\u0948\u092C \u0914\u0930 \u0911\u091F\u094B \u092A\u0930 \u090F\u0915 \u0939\u0940 \u0935\u093F\u091C\u094D\u091E\u093E\u092A\u0928 \u091A\u0932\u0924\u093E \u0939\u0948, \u0907\u0938\u0932\u093F\u090F \u0939\u092E \u0907\u0928\u094D\u0939\u0947\u0902 \u0936\u0939\u0930 \u0915\u0947 \u0939\u093F\u0938\u093E\u092C \u0938\u0947 \u091C\u094B\u0921\u093C\u0915\u0930 \u0926\u093F\u0916\u093E\u0924\u0947 \u0939\u0948\u0902\u0964 \u0939\u0930 \u091C\u0917\u0939 \u0915\u093F\u0924\u0928\u0947 \u091A\u093E\u0939\u093F\u090F \u092F\u0939 \u091A\u0941\u0928\u0947\u0902, \u092F\u093E \u0938\u091F\u0940\u0915 \u0935\u093E\u0939\u0928 \u0916\u0941\u0926 \u091A\u0941\u0928\u0947\u0902\u0964",
+    tabCabs: "\u091F\u094D\u0930\u093E\u0902\u091C\u093C\u093F\u091F \u092E\u0940\u0921\u093F\u092F\u093E",
+    title: "\u091C\u0917\u0939 \u0915\u0947 \u0939\u093F\u0938\u093E\u092C \u0938\u0947 \u091F\u094D\u0930\u093E\u0902\u091C\u093C\u093F\u091F \u092E\u0940\u0921\u093F\u092F\u093E",
+    intro: "\u0915\u0948\u092C, \u0911\u091F\u094B \u0914\u0930 \u0926\u0942\u0938\u0930\u0947 \u0935\u093E\u0939\u0928\u094B\u0902 \u0915\u0940 \u0938\u094D\u0915\u094D\u0930\u0940\u0928 \u092A\u0930 \u090F\u0915 \u0939\u0940 \u0935\u093F\u091C\u094D\u091E\u093E\u092A\u0928 \u091A\u0932\u0924\u093E \u0939\u0948, \u0907\u0938\u0932\u093F\u090F \u0939\u092E \u0907\u0928\u094D\u0939\u0947\u0902 \u091C\u0917\u0939 \u0915\u0947 \u0939\u093F\u0938\u093E\u092C \u0938\u0947 \u091C\u094B\u0921\u093C\u0915\u0930 \u0926\u093F\u0916\u093E\u0924\u0947 \u0939\u0948\u0902\u0964 \u0939\u0930 \u091C\u0917\u0939 \u0915\u093F\u0924\u0928\u0947 \u091A\u093E\u0939\u093F\u090F \u092F\u0939 \u091A\u0941\u0928\u0947\u0902, \u092F\u093E \u0938\u091F\u0940\u0915 \u0935\u093E\u0939\u0928 \u0916\u0941\u0926 \u091A\u0941\u0928\u0947\u0902\u0964",
     searchPlaceholder: "\u0936\u0939\u0930 \u092F\u093E \u0930\u093E\u091C\u094D\u092F \u0916\u094B\u091C\u0947\u0902",
-    anyType: "\u0915\u0948\u092C \u0914\u0930 \u0911\u091F\u094B",
+    anyType: "\u0938\u092D\u0940 \u0935\u093E\u0939\u0928",
     typeCab: "\u0915\u0948\u092C",
     typeAuto: "\u0911\u091F\u094B",
     allStates: "\u0938\u092D\u0940 \u0930\u093E\u091C\u094D\u092F",
@@ -2115,7 +2133,7 @@ var hi_default = {
     sortName: "\u0928\u093E\u092E",
     clear: "\u092B\u093C\u093F\u0932\u094D\u091F\u0930 \u0939\u091F\u093E\u090F\u0901",
     places: "{count, plural, one {# \u091C\u0917\u0939} other {# \u091C\u0917\u0939\u0947\u0902}}",
-    noPlaces: "\u0907\u0928 \u092B\u093C\u093F\u0932\u094D\u091F\u0930 \u0938\u0947 \u0915\u094B\u0908 \u0915\u0948\u092C \u092F\u093E \u0911\u091F\u094B \u0928\u0939\u0940\u0902 \u092E\u093F\u0932\u093E\u0964",
+    noPlaces: "\u0907\u0928 \u092B\u093C\u093F\u0932\u094D\u091F\u0930 \u0938\u0947 \u0915\u094B\u0908 \u091F\u094D\u0930\u093E\u0902\u091C\u093C\u093F\u091F \u092E\u0940\u0921\u093F\u092F\u093E \u0928\u0939\u0940\u0902 \u092E\u093F\u0932\u093E\u0964",
     noPlacesHint: "\u0915\u094B\u0908 \u0926\u0942\u0938\u0930\u093E \u0936\u0939\u0930 \u092F\u093E \u091C\u093C\u094D\u092F\u093E\u0926\u093E \u0915\u0940\u092E\u0924 \u0906\u091C\u093C\u092E\u093E\u090F\u0901\u0964",
     cabCount: "{count, plural, one {# \u0935\u093E\u0939\u0928} other {# \u0935\u093E\u0939\u0928}}",
     liveCount: "{count} \u0905\u092D\u0940 \u091A\u0932 \u0930\u0939\u0947",
@@ -2151,14 +2169,32 @@ var hi_default = {
     added: "{count, plural, one {# \u0935\u093E\u0939\u0928} other {# \u0935\u093E\u0939\u0928}} \u0906\u092A\u0915\u0947 \u091A\u092F\u0928 \u092E\u0947\u0902 \u091C\u094B\u0921\u093C\u0947 \u0917\u090F",
     addFailed: "\u0906\u092A\u0915\u0947 \u0935\u093E\u0939\u0928 \u0932\u094B\u0921 \u0928\u0939\u0940\u0902 \u0939\u094B \u0938\u0915\u0947\u0964 \u092B\u093F\u0930 \u0915\u094B\u0936\u093F\u0936 \u0915\u0930\u0947\u0902\u0964",
     loadingPlan: "\u0935\u093E\u0939\u0928 \u0916\u094B\u091C \u0930\u0939\u0947 \u0939\u0948\u0902",
-    stripTitle: "\u092F\u0939\u093E\u0901 \u0915\u0947 \u0915\u0948\u092C \u0914\u0930 \u0911\u091F\u094B",
+    stripTitle: "\u092F\u0939\u093E\u0901 \u0906\u0938-\u092A\u093E\u0938 \u091F\u094D\u0930\u093E\u0902\u091C\u093C\u093F\u091F \u092E\u0940\u0921\u093F\u092F\u093E",
     stripHint: "\u090F\u0915-\u090F\u0915 \u0915\u0930\u0915\u0947 \u0928\u0939\u0940\u0902, \u0936\u0939\u0930 \u0915\u0947 \u0938\u092E\u0942\u0939 \u092E\u0947\u0902 \u0926\u093F\u0916\u093E\u090F \u0917\u090F \u0939\u0948\u0902\u0964",
-    stripSeeAll: "\u0938\u092D\u0940 \u0915\u0948\u092C \u0914\u0930 \u0911\u091F\u094B \u0926\u0947\u0916\u0947\u0902",
+    stripSeeAll: "\u0938\u093E\u0930\u093E \u091F\u094D\u0930\u093E\u0902\u091C\u093C\u093F\u091F \u092E\u0940\u0921\u093F\u092F\u093E \u0926\u0947\u0916\u0947\u0902",
     stripBook: "\u091A\u0941\u0928\u0947\u0902",
     vehicleCab: "\u0915\u0948\u092C",
     vehicleAuto: "\u0911\u091F\u094B",
     typeCabCount: "{count, plural, one {# \u0915\u0948\u092C} other {# \u0915\u0948\u092C}}",
-    typeAutoCount: "{count, plural, one {# \u0911\u091F\u094B} other {# \u0911\u091F\u094B}}"
+    typeAutoCount: "{count, plural, one {# \u0911\u091F\u094B} other {# \u0911\u091F\u094B}}",
+    vehicleType: {
+      CAB: "\u0915\u0948\u092C",
+      AUTO_RICKSHAW: "\u0911\u091F\u094B",
+      E_RICKSHAW: "\u0908-\u0930\u093F\u0915\u094D\u0936\u093E",
+      BUS: "\u092C\u0938",
+      OTHER: "\u0926\u0942\u0938\u0930\u093E \u0935\u093E\u0939\u0928"
+    },
+    vehicleTypePlural: {
+      CAB: "\u0915\u0948\u092C",
+      AUTO_RICKSHAW: "\u0911\u091F\u094B",
+      E_RICKSHAW: "\u0908-\u0930\u093F\u0915\u094D\u0936\u093E",
+      BUS: "\u092C\u0938\u0947\u0902",
+      OTHER: "\u0926\u0942\u0938\u0930\u0947 \u0935\u093E\u0939\u0928"
+    },
+    typeCount: "{type}: {count}",
+    otherArea: "\u0926\u0942\u0938\u0930\u0940 \u091C\u0917\u0939\u0947\u0902",
+    vehicleTypeLabel: "\u0935\u093E\u0939\u0928 \u0915\u093E \u092A\u094D\u0930\u0915\u093E\u0930",
+    vehicleTypePlaceholder: "\u0935\u093E\u0939\u0928 \u0915\u093E \u092A\u094D\u0930\u0915\u093E\u0930 \u091A\u0941\u0928\u0947\u0902"
   },
   coupons: {
     preview: {

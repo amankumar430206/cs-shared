@@ -1,5 +1,5 @@
 import * as _tanstack_react_query from '@tanstack/react-query';
-import { bJ as RevenueGranularity, d as AdminFinance, ae as GeographicRow, e as AdminOverview, by as RefundTrend, g as AdminRevenue, cp as TaxLedgerFilters, j as AdminTaxLedger, m as AdvertiserAnalytics, z as CampaignAnalytics, G as CampaignTrend, aP as PartnerAnalytics, bb as ProofOfPlay, bY as ScreenAnalytics, bA as ReportFilters, b5 as PlaysGroupBy, bK as RevenueGroupBy, b3 as PlaysBreakdown, b6 as PlaysHeatmap, b7 as PlaysSummary, bD as ReportGranularity, b8 as PlaysTimeseries, bz as ReportFilterOptions, bH as RevenueBreakdown, bL as RevenueSummary, bM as RevenueTimeseries, a4 as DiscoveryScreen, av as KycDraftValues, al as IfscLookup, ar as KycDocument, aW as PendingAdvertiserRow, aY as PendingScreenPartnerRow, B as BankStatus, u as AllowedAdvertiser, K as CouponOffer, L as CouponRedemption, O as CouponSummary, H as Coupon, N as CouponStatus, ab as FeatureFlag, bt as ReferralCheck, aB as MyReferrer, aA as MyReferral, bu as ReferredPerson, U as Creative, ax as LiveScreen, aX as PendingCreative, c4 as ScreenMapPoint, r as AdvertiserScreenPreview, b0 as PlaybackSummary, a0 as DeviceActivation, b_ as ScreenHealth, c2 as ScreenLocation, ba as PreviewPlaylist, ad as FleetHealthSummary, af as HealthAlertConfig, a2 as DeviceLogHistory, ag as HeartbeatHistoryRow, a3 as DeviceLogMapEntry, az as MonitoringTimeline, aC as MyScreenHealth, cy as TimelineScreen, a$ as PlaybackLogEntry, aD as MyScreenSummary, a_ as PlaybackHistoryRow, aq as KbCategory, ap as KbArticle, aE as Notification, aG as NotificationPreferences, aN as PartnerAdStatus, aO as PartnerAdWithContext, bG as ReservationAds, aM as PartnerAd, cd as SettlementMode, aU as Payment, R as CreateOrderResult, an as InvoiceDetail, y as BillingFilters, am as Invoice, bV as SavedPaymentMethod, E as CampaignProofRequest, bg as ProofRequestStatus, bd as ProofRequest, bh as ProofRequestSummary, c1 as ScreenLiveCampaign, bk as QuotationDetail, bi as Quotation, bv as Refund, f as AdminRefund, h as AdminSettlement, i as AdminSettlementFilters, k as AdminWallet, cE as WithdrawalRequest, bW as ScheduledReport, bC as ReportFrequency, bB as ReportFormat, $ as DailyCollection, a6 as DisplaySettings, ac as FeeConfig, aQ as Wallet, l as AdminWithdrawalRequest, cc as SettlementCadence, cz as TodayCollection, cb as ScreenVerificationStatus, bX as Screen, b$ as ScreenListItem, bZ as ScreenCategory, c9 as ScreenPhoto, cw as TicketStatus, cs as TicketCategory, cv as TicketPriority, cu as TicketMessage, cr as Ticket, v as AssignmentTeam, ce as SlaConfig, ct as TicketDetail, W as Wallet$1, T as CreateTopUpOrderResult, X as CreditRejectedCreativeResult, aT as PayCampaignFromWalletResult } from '../wallet-CO1enAqm.js';
+import { bJ as RevenueGranularity, d as AdminFinance, ae as GeographicRow, e as AdminOverview, by as RefundTrend, g as AdminRevenue, cr as TaxLedgerFilters, j as AdminTaxLedger, m as AdvertiserAnalytics, z as CampaignAnalytics, G as CampaignTrend, aP as PartnerAnalytics, bb as ProofOfPlay, bY as ScreenAnalytics, bA as ReportFilters, b5 as PlaysGroupBy, bK as RevenueGroupBy, b3 as PlaysBreakdown, b6 as PlaysHeatmap, b7 as PlaysSummary, bD as ReportGranularity, b8 as PlaysTimeseries, bz as ReportFilterOptions, bH as RevenueBreakdown, bL as RevenueSummary, bM as RevenueTimeseries, a4 as DiscoveryScreen, cD as TransitVehicleType, av as KycDraftValues, al as IfscLookup, ar as KycDocument, aW as PendingAdvertiserRow, aY as PendingScreenPartnerRow, B as BankStatus, u as AllowedAdvertiser, K as CouponOffer, L as CouponRedemption, O as CouponSummary, H as Coupon, N as CouponStatus, ab as FeatureFlag, bt as ReferralCheck, aB as MyReferrer, aA as MyReferral, bu as ReferredPerson, U as Creative, ax as LiveScreen, aX as PendingCreative, c4 as ScreenMapPoint, r as AdvertiserScreenPreview, b0 as PlaybackSummary, a0 as DeviceActivation, b_ as ScreenHealth, c2 as ScreenLocation, ba as PreviewPlaylist, ad as FleetHealthSummary, af as HealthAlertConfig, a2 as DeviceLogHistory, ag as HeartbeatHistoryRow, a3 as DeviceLogMapEntry, az as MonitoringTimeline, aC as MyScreenHealth, cA as TimelineScreen, a$ as PlaybackLogEntry, aD as MyScreenSummary, a_ as PlaybackHistoryRow, aq as KbCategory, ap as KbArticle, aE as Notification, aG as NotificationPreferences, aN as PartnerAdStatus, aO as PartnerAdWithContext, bG as ReservationAds, aM as PartnerAd, cd as SettlementMode, aU as Payment, R as CreateOrderResult, an as InvoiceDetail, y as BillingFilters, am as Invoice, bV as SavedPaymentMethod, E as CampaignProofRequest, bg as ProofRequestStatus, bd as ProofRequest, bh as ProofRequestSummary, c1 as ScreenLiveCampaign, bk as QuotationDetail, bi as Quotation, bv as Refund, f as AdminRefund, h as AdminSettlement, i as AdminSettlementFilters, k as AdminWallet, cH as WithdrawalRequest, bW as ScheduledReport, bC as ReportFrequency, bB as ReportFormat, $ as DailyCollection, a6 as DisplaySettings, ac as FeeConfig, aQ as Wallet, l as AdminWithdrawalRequest, cc as SettlementCadence, cB as TodayCollection, cb as ScreenVerificationStatus, bX as Screen, b$ as ScreenListItem, bZ as ScreenCategory, c9 as ScreenPhoto, cy as TicketStatus, cu as TicketCategory, cx as TicketPriority, cw as TicketMessage, ct as Ticket, v as AssignmentTeam, ce as SlaConfig, cv as TicketDetail, W as Wallet$1, T as CreateTopUpOrderResult, X as CreditRejectedCreativeResult, aT as PayCampaignFromWalletResult } from '../wallet-B5MO5Cdz.js';
 import * as _tanstack_query_core from '@tanstack/query-core';
 import { P as PaginationMeta } from '../client-DWrpiTJI.js';
 import { S as SessionLimitDetail, C as CurrentUser, G as GoogleAuthResult, L as LoginActivityEvent, T as TokenPair, b as LoginSummary, A as AuthSession } from '../auth-Du716iV_.js';
@@ -310,14 +310,13 @@ interface CabLocation {
     state: string;
     /** Set only when grouped by area within a city. */
     area: string | null;
-    /** Cabs bookable now. */
+    /** Transit screens bookable now. */
+    screenCount: number;
+    /** Same as screenCount (the pre-Transit-Media name). */
     cabCount: number;
     liveCount: number;
-    /** How many of the place's vehicles are cabs and how many are autos. */
-    vehicleTypes: {
-        cab: number;
-        auto: number;
-    };
+    /** How many of the place's vehicles are of each type; only types present are listed. */
+    vehicleTypeCounts: Partial<Record<TransitVehicleType, number>>;
     /** A real photo of one of the place's vehicles; null when none has been uploaded. */
     coverPhoto: {
         downloadUrl: string;
@@ -329,8 +328,8 @@ interface CabLocation {
     avgPrice: number;
 }
 interface CabLocationFilters {
-    /** "CAB", "AUTO_RICKSHAW" or both comma-separated; empty = both. */
-    categoryCode?: string;
+    /** One vehicle type or several, comma-separated; empty = every vehicle type. */
+    vehicleType?: string;
     search?: string;
     state?: string;
     city?: string;
@@ -356,7 +355,7 @@ interface CabPickRequestLocation {
 }
 interface CabPickRequest {
     locations: CabPickRequestLocation[];
-    categoryCode?: string;
+    vehicleType?: string;
     maxPrice?: number;
     live?: boolean;
 }
@@ -399,7 +398,7 @@ declare function withFixed(plan: Plan, loc: CabLocation, cabId: string, capacity
 /** Sends one cab away: it is never picked again here. `keepCount` false also drops one from the count (a plain remove). */
 declare function withoutCab(plan: Plan, placeKeyValue: string, cabId: string, keepCount: boolean): Plan;
 /** The request cs-api resolves into actual cabs; null while the plan is empty. */
-declare function planToRequest(plan: Plan, extra: Pick<CabPickRequest, "categoryCode" | "maxPrice" | "live">): CabPickRequest | null;
+declare function planToRequest(plan: Plan, extra: Pick<CabPickRequest, "vehicleType" | "maxPrice" | "live">): CabPickRequest | null;
 
 interface KycSubmitResult {
     verificationStatus?: string;
@@ -1073,6 +1072,7 @@ declare function useRegisterScreenMutation(): _tanstack_react_query.UseMutationR
 interface QuickRegisterScreenInput {
     screenName: string;
     categoryCode: string;
+    vehicleType?: string;
     city: string;
     state: string;
     pricePerDay: number;
@@ -1114,6 +1114,8 @@ interface ScreenSearchFilters {
     pincode?: string;
     /** One venue code or several, comma-separated. */
     categoryCode?: string;
+    /** Transit Media vehicle type(s), comma-separated. */
+    vehicleType?: string;
     /** Comma-separated lists (see types/screenListing.ts). */
     locationCategory?: string;
     audience?: string;
@@ -1132,7 +1134,7 @@ interface ScreenSearchFilters {
     lng?: string;
     radiusKm?: string;
     sort?: string;
-    /** "only" = screens with a vehicle plate (cabs, autos); "exclude" = everything else. */
+    /** "only" = Transit Media screens; "exclude" = everything else. */
     vehicle?: "only" | "exclude";
     area?: string;
     /** Venue code(s), comma-separated, to leave out. */
@@ -1157,7 +1159,8 @@ declare function useAdminScreensListQuery(filters: AdminScreensListFilters): _ta
 declare function useApproveScreenMutation(): _tanstack_react_query.UseMutationResult<Screen, Error, string, unknown>;
 interface BulkRegisterCabsPayload {
     template: {
-        categoryCode: string;
+        /** The vehicle every screen in the batch rides on. */
+        vehicleType: string;
         screenSize: string;
         resolution: string;
         os: string;

@@ -1,7 +1,7 @@
 import { PASSWORD_PATTERN, PINCODE_PATTERN, CIN_PATTERN, PAN_PATTERN, GST_PATTERN, UDYAM_PATTERN, IFSC_PATTERN, AADHAAR_PATTERN } from '../chunk-KX3EQL42.js';
 export { AADHAAR_PATTERN, ADVERTISER_BUSINESS_CATEGORIES, BUDGET_RANGES, BUSINESS_TYPES, CIN_PATTERN, GST_PATTERN, IFSC_PATTERN, LEGAL_STRUCTURES, MOBILE_PATTERN, PAN_PATTERN, PASSWORD_PATTERN, PINCODE_PATTERN, UDYAM_PATTERN, googleOnboardingSchema, onboardingSchema } from '../chunk-KX3EQL42.js';
-import { TARGET_AUDIENCE_SEGMENTS, PRIMARY_OBJECTIVES, AD_DURATION_MIN_SECONDS, AD_DURATION_MAX_SECONDS, isValidPan, isCompanyPan, isValidAadhaar, panFitsLegalStructure, INSTALLATION_ENVIRONMENTS, INTERNET_TYPES, SCREEN_ORIENTATIONS, TICKET_PRIORITIES, TICKET_CATEGORIES, isValidGstin, gstinPan } from '../chunk-22XQ7W3A.js';
-export { AD_DURATION_MAX_SECONDS, AD_DURATION_MIN_SECONDS } from '../chunk-22XQ7W3A.js';
+import { TARGET_AUDIENCE_SEGMENTS, PRIMARY_OBJECTIVES, AD_DURATION_MIN_SECONDS, AD_DURATION_MAX_SECONDS, isValidPan, isCompanyPan, isValidAadhaar, panFitsLegalStructure, INSTALLATION_ENVIRONMENTS, INTERNET_TYPES, SCREEN_ORIENTATIONS, TICKET_PRIORITIES, TICKET_CATEGORIES, isValidGstin, gstinPan } from '../chunk-EUG2DDTR.js';
+export { AD_DURATION_MAX_SECONDS, AD_DURATION_MIN_SECONDS } from '../chunk-EUG2DDTR.js';
 import '../chunk-HK7CF55G.js';
 import { z } from 'zod';
 
@@ -163,6 +163,8 @@ var optionalCapacity = z.string().optional().transform((v) => v ? Number(v) : vo
 var screenFormSchema = z.object({
   screenName: z.string().min(2, "Enter a screen name").max(160),
   categoryCode: z.string().min(1, "Select a category"),
+  // Required when the category is Transit Media (checked below).
+  vehicleType: z.string().optional(),
   screenSize: z.string().min(1, "Enter a screen size").max(40),
   resolution: z.string().min(1, "Enter a resolution").max(40),
   // Optional so older forms keep working — cs-api derives it from the
@@ -204,6 +206,9 @@ var screenFormSchema = z.object({
 }).refine((data) => data.operatingHoursStart < data.operatingHoursEnd, {
   message: "End time must be after start time",
   path: ["operatingHoursEnd"]
+}).refine((data) => data.categoryCode !== "TRANSIT_MEDIA" || !!data.vehicleType, {
+  message: "Select the vehicle type",
+  path: ["vehicleType"]
 });
 var createTicketSchema = z.object({
   category: z.enum(TICKET_CATEGORIES.map((c) => c.value), {

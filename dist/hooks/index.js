@@ -541,7 +541,7 @@ function useCabLocationsQuery(filters, page = 1, limit = 12, enabled = true) {
         if (value === void 0 || value === "" || value === false) continue;
         query.set(key, String(value));
       }
-      return apiGetPaginated(`/screens/cab-locations?${query.toString()}`, getAccessToken());
+      return apiGetPaginated(`/screens/transit-locations?${query.toString()}`, getAccessToken());
     },
     placeholderData: keepPreviousData,
     enabled: hasToken && enabled
@@ -551,7 +551,7 @@ function useCabPicksQuery(request) {
   const hasToken = useHasSession();
   return useQuery({
     queryKey: ["cabs", "picks", request],
-    queryFn: () => apiPost("/screens/cab-picks", request, getAccessToken()),
+    queryFn: () => apiPost("/screens/transit-picks", request, getAccessToken()),
     placeholderData: keepPreviousData,
     enabled: hasToken && !!request && request.locations.length > 0,
     staleTime: 3e4

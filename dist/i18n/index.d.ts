@@ -954,11 +954,11 @@ var proofRequests = {
 };
 var cabs = {
 	tabScreens: "Screens",
-	tabCabs: "Cabs & Autos",
-	title: "Cabs & autos by place",
-	intro: "Cabs and autos carry the same ad, so we group them by city. Choose how many you want in each place, or pick the exact ones.",
+	tabCabs: "Transit Media",
+	title: "Transit media by place",
+	intro: "Screens on cabs, autos and other vehicles carry the same ad, so we group them by place. Choose how many you want in each place, or pick the exact ones.",
 	searchPlaceholder: "Search a city or state",
-	anyType: "Cabs and autos",
+	anyType: "All vehicles",
 	typeCab: "Cabs",
 	typeAuto: "Autos",
 	allStates: "All states",
@@ -972,7 +972,7 @@ var cabs = {
 	sortName: "Name",
 	clear: "Clear filters",
 	places: "{count, plural, one {# place} other {# places}}",
-	noPlaces: "No cabs or autos match these filters.",
+	noPlaces: "No transit media matches these filters.",
 	noPlacesHint: "Try a different city or a higher price.",
 	cabCount: "{count, plural, one {# vehicle} other {# vehicles}}",
 	liveCount: "{count} running now",
@@ -1008,14 +1008,32 @@ var cabs = {
 	added: "{count, plural, one {# vehicle} other {# vehicles}} added to your selection",
 	addFailed: "Could not load your vehicles. Try again.",
 	loadingPlan: "Finding vehicles",
-	stripTitle: "Cabs & autos near here",
+	stripTitle: "Transit media near here",
 	stripHint: "Shown as groups by city instead of one by one.",
-	stripSeeAll: "See all cabs & autos",
+	stripSeeAll: "See all transit media",
 	stripBook: "Choose",
 	vehicleCab: "Cab",
 	vehicleAuto: "Auto",
 	typeCabCount: "{count, plural, one {# cab} other {# cabs}}",
-	typeAutoCount: "{count, plural, one {# auto} other {# autos}}"
+	typeAutoCount: "{count, plural, one {# auto} other {# autos}}",
+	vehicleType: {
+		CAB: "Cab",
+		AUTO_RICKSHAW: "Auto",
+		E_RICKSHAW: "E-rickshaw",
+		BUS: "Bus",
+		OTHER: "Other vehicle"
+	},
+	vehicleTypePlural: {
+		CAB: "Cabs",
+		AUTO_RICKSHAW: "Autos",
+		E_RICKSHAW: "E-rickshaws",
+		BUS: "Buses",
+		OTHER: "Other vehicles"
+	},
+	typeCount: "{type}: {count}",
+	otherArea: "Other locations",
+	vehicleTypeLabel: "Vehicle type",
+	vehicleTypePlaceholder: "Select the vehicle type"
 };
 var coupons = {
 	preview: {
@@ -2181,6 +2199,24 @@ declare const messages: {
             vehicleAuto: string;
             typeCabCount: string;
             typeAutoCount: string;
+            vehicleType: {
+                CAB: string;
+                AUTO_RICKSHAW: string;
+                E_RICKSHAW: string;
+                BUS: string;
+                OTHER: string;
+            };
+            vehicleTypePlural: {
+                CAB: string;
+                AUTO_RICKSHAW: string;
+                E_RICKSHAW: string;
+                BUS: string;
+                OTHER: string;
+            };
+            typeCount: string;
+            otherArea: string;
+            vehicleTypeLabel: string;
+            vehicleTypePlaceholder: string;
         };
         coupons: {
             preview: {
@@ -3320,6 +3356,24 @@ declare const messages: {
             vehicleAuto: string;
             typeCabCount: string;
             typeAutoCount: string;
+            vehicleType: {
+                CAB: string;
+                AUTO_RICKSHAW: string;
+                E_RICKSHAW: string;
+                BUS: string;
+                OTHER: string;
+            };
+            vehicleTypePlural: {
+                CAB: string;
+                AUTO_RICKSHAW: string;
+                E_RICKSHAW: string;
+                BUS: string;
+                OTHER: string;
+            };
+            typeCount: string;
+            otherArea: string;
+            vehicleTypeLabel: string;
+            vehicleTypePlaceholder: string;
         };
         coupons: {
             preview: {
