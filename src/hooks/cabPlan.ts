@@ -68,7 +68,7 @@ export function withoutCab(plan: Plan, placeKeyValue: string, cabId: string, kee
 }
 
 /** The request cs-api resolves into actual cabs; null while the plan is empty. */
-export function planToRequest(plan: Plan, extra: Pick<CabPickRequest, "categoryCode" | "maxPrice" | "live">): CabPickRequest | null {
+export function planToRequest(plan: Plan, extra: Pick<CabPickRequest, "vehicleType" | "maxPrice" | "live">): CabPickRequest | null {
   const items = Object.values(plan);
   if (items.length === 0) return null;
   const locations: CabPickRequestLocation[] = items.map((p) => ({

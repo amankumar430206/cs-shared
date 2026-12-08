@@ -1,21 +1,24 @@
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import { apiGetPaginated, apiPost } from "../api/client";
 import { getAccessToken, useHasSession } from "../api/session";
-import type { DiscoveryScreen } from "../types/screens";
+import type { DiscoveryScreen, TransitVehicleType } from "../types/screens";
 
-// Cabs & Autos shown by place — copied from cs-web hooks/useCabs.ts, keep in sync.
-// cs-api: GET /screens/cab-locations and POST /screens/cab-picks.
+// Transit Media shown by place — copied from cs-web hooks/useCabs.ts, keep in sync.
+// cs-api: GET /screens/transit-locations and POST /screens/transit-picks.
+// (Type names still say "Cab" from before Transit Media; they cover every vehicle type.)
 
 export interface CabLocation {
   city: string;
   state: string;
   /** Set only when grouped by area within a city. */
   area: string | null;
-  /** Cabs bookable now. */
+  /** Transit screens bookable now. */
+  screenCount: number;
+  /** Same as screenCount (the pre-Transit-Media name). */
   cabCount: number;
   liveCount: number;
-  /** How many of the place's vehicles are cabs and how many are autos. */
-  vehicleTypes: { cab: number; auto: number };
+  /** How many of the place's vehicles are of each type; only types present are listed. */
+  vehicleTypeCounts: Partial<Record<TransitVehicleType, number>>;
   /** A real photo of one of the place's vehicles; null when none has been uploaded. */
   coverPhoto: { downloadUrl: string; thumbUrl: string | null; previewUrl: string | null } | null;
   minPrice: number;
@@ -24,8 +27,8 @@ export interface CabLocation {
 }
 
 export interface CabLocationFilters {
-  /** "CAB", "AUTO_RICKSHAW" or both comma-separated; empty = both. */
-  categoryCode?: string;
+  /** One vehicle type or several, comma-separated; empty = every vehicle type. */
+  vehicleType?: string;
   search?: string;
   state?: string;
   city?: string;
@@ -45,7 +48,7 @@ export function useCabLocationsQuery(filters: CabLocationFilters, page = 1, limi
         if (value === undefined || value === "" || value === false) continue;
         query.set(key, String(value));
       }
-      return apiGetPaginated<CabLocation>(`/screens/cab-locations?${query.toString()}`, getAccessToken());
+      return apiGetPaginated<CabLocation>(`/screens/transit-locations?${query.toString()}`, getAccessToken());
     },
     placeholderData: keepPreviousData,
     enabled: hasToken && enabled,
@@ -66,7 +69,7 @@ export interface CabPickRequestLocation {
 
 export interface CabPickRequest {
   locations: CabPickRequestLocation[];
-  categoryCode?: string;
+  vehicleType?: string;
   maxPrice?: number;
   live?: boolean;
 }
@@ -95,7 +98,7 @@ export function useCabPicksQuery(request: CabPickRequest | null) {
   const hasToken = useHasSession();
   return useQuery({
     queryKey: ["cabs", "picks", request],
-    queryFn: () => apiPost<CabPicks>("/screens/cab-picks", request, getAccessToken()),
+    queryFn: () => apiPost<CabPicks>("/screens/transit-picks", request, getAccessToken()),
     placeholderData: keepPreviousData,
     enabled: hasToken && !!request && request.locations.length > 0,
     staleTime: 30_000,
