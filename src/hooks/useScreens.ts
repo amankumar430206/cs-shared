@@ -372,6 +372,8 @@ export interface BulkRegisterCabsPayload {
   cabs: Array<{
     /** Optional: devices are often registered before they are mounted on a vehicle. */
     vehiclePlate?: string;
+    /** This row's vehicle, when it differs from the template's (a mixed fleet in one batch). */
+    vehicleType?: string;
     city: string;
     state: string;
     installationAddress?: string;
