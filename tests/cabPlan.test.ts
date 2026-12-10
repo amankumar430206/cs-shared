@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest";
-import { placeKey, planToRequest, planTotal, withCount, withFixed, withoutCab, type Plan } from "../src/hooks/cabPlan";
+import { fleetLetters, placeKey, planToRequest, planTotal, withCount, withFixed, withoutCab, type Plan } from "../src/hooks/cabPlan";
 import type { CabLocation } from "../src/hooks/useCabs";
 
-const pune: CabLocation = { city: "Pune", state: "MH", area: null, screenCount: 5, cabCount: 5, liveCount: 3, vehicleTypeCounts: { CAB: 5 }, coverPhoto: null, minPrice: 100, maxPrice: 300, avgPrice: 200 };
+const pune: CabLocation = { fleetId: null, city: "Pune", state: "MH", area: null, screenCount: 5, cabCount: 5, liveCount: 3, vehicleTypeCounts: { CAB: 5 }, coverPhoto: null, minPrice: 100, maxPrice: 300, avgPrice: 200 };
 const mumbai: CabLocation = { ...pune, city: "Mumbai", screenCount: 10, cabCount: 10 };
 
 describe("cabPlan", () => {
@@ -48,5 +48,15 @@ describe("cabPlan", () => {
       locations: [{ city: "Pune", state: "MH", count: 3, fixedIds: ["a"], excludeIds: ["b"] }],
       live: true,
     });
+  });
+
+  it("keeps two fleets in one place apart and letters them", () => {
+    const a = { ...pune, fleetId: "a1" };
+    const b = { ...pune, fleetId: "b2" };
+    expect(placeKey(a)).not.toBe(placeKey(b));
+    const plan = withCount(withCount({}, a, 2, 50), b, 3, 50);
+    expect(planToRequest(plan, {})?.locations.map((l) => [l.fleetId, l.count])).toEqual([["a1", 2], ["b2", 3]]);
+    const letters = fleetLetters([b, a, { ...mumbai, fleetId: "c3" }]);
+    expect([letters.get(placeKey(a)), letters.get(placeKey(b)), letters.get(placeKey({ ...mumbai, fleetId: "c3" }))]).toEqual(["A", "B", undefined]);
   });
 });

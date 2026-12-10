@@ -8,6 +8,8 @@ import type { DiscoveryScreen, TransitVehicleType } from "../types/screens";
 // (Type names still say "Cab" from before Transit Media; they cover every vehicle type.)
 
 export interface CabLocation {
+  /** The partner whose vehicles these are (no name is shared). Each fleet in a place is its own row. */
+  fleetId: string | null;
   city: string;
   state: string;
   /** Set only when grouped by area within a city. */
@@ -27,6 +29,8 @@ export interface CabLocation {
 }
 
 export interface CabLocationFilters {
+  /** One fleet group's rows only (e.g. its areas). */
+  fleetId?: string;
   /** One vehicle type or several, comma-separated; empty = every vehicle type. */
   vehicleType?: string;
   search?: string;
@@ -56,6 +60,8 @@ export function useCabLocationsQuery(filters: CabLocationFilters, page = 1, limi
 }
 
 export interface CabPickRequestLocation {
+  /** Picks come only from this fleet's vehicles. */
+  fleetId?: string;
   city: string;
   state?: string;
   area?: string;
@@ -79,6 +85,7 @@ export interface PickedCab extends DiscoveryScreen {
 }
 
 export interface CabPickLocation {
+  fleetId: string | null;
   city: string;
   state: string | null;
   area: string | null;

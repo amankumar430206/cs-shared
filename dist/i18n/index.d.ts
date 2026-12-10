@@ -1032,6 +1032,7 @@ var cabs = {
 	},
 	typeCount: "{type}: {count}",
 	otherArea: "Other locations",
+	fleet: "Fleet {letter}",
 	vehicleTypeLabel: "Vehicle type",
 	vehicleTypePlaceholder: "Select the vehicle type"
 };
@@ -2215,6 +2216,7 @@ declare const messages: {
             };
             typeCount: string;
             otherArea: string;
+            fleet: string;
             vehicleTypeLabel: string;
             vehicleTypePlaceholder: string;
         };
@@ -3372,6 +3374,7 @@ declare const messages: {
             };
             typeCount: string;
             otherArea: string;
+            fleet: string;
             vehicleTypeLabel: string;
             vehicleTypePlaceholder: string;
         };

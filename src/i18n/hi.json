@@ -1033,6 +1033,7 @@
     },
     "typeCount": "{type}: {count}",
     "otherArea": "दूसरी जगहें",
+    "fleet": "फ़्लीट {letter}",
     "vehicleTypeLabel": "वाहन का प्रकार",
     "vehicleTypePlaceholder": "वाहन का प्रकार चुनें"
   },

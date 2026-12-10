@@ -1033,6 +1033,7 @@
     },
     "typeCount": "{type}: {count}",
     "otherArea": "Other locations",
+    "fleet": "Fleet {letter}",
     "vehicleTypeLabel": "Vehicle type",
     "vehicleTypePlaceholder": "Select the vehicle type"
   },

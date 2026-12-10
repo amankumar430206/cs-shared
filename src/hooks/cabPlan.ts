@@ -6,6 +6,8 @@ import type { CabLocation, CabPickRequest, CabPickRequestLocation } from "./useC
 
 export interface PlanItem {
   key: string;
+  /** The partner whose vehicles these are: a place's vehicles never mix fleets. Null on legacy rows. */
+  fleetId: string | null;
   city: string;
   state: string;
   count: number;
@@ -15,12 +17,36 @@ export interface PlanItem {
 
 export type Plan = Record<string, PlanItem>;
 
-export const placeKey = (loc: Pick<CabLocation, "city" | "state">) => `${loc.state}|${loc.city}`.toLowerCase();
+type Place = Pick<CabLocation, "city" | "state"> & { fleetId?: string | null };
+
+export const placeKey = (loc: Place) => `${loc.state}|${loc.city}|${loc.fleetId ?? ""}`.toLowerCase();
+
+/**
+ * "A", "B", … for places that appear once per fleet (two partners in Pune), so the
+ * groups can be told apart without naming the partner; places with one fleet get none.
+ * Letters follow fleetId order, so they stay put while the list is re-sorted.
+ */
+export function fleetLetters(locations: (Place & { area?: string | null })[]): Map<string, string> {
+  const byPlace = new Map<string, string[]>();
+  for (const loc of locations) {
+    if (!loc.fleetId) continue;
+    const place = `${loc.state}|${loc.city}|${loc.area ?? ""}`.toLowerCase();
+    byPlace.set(place, [...(byPlace.get(place) ?? []), loc.fleetId]);
+  }
+  const letters = new Map<string, string>();
+  for (const loc of locations) {
+    const fleets = byPlace.get(`${loc.state}|${loc.city}|${loc.area ?? ""}`.toLowerCase());
+    if (!loc.fleetId || !fleets || fleets.length < 2) continue;
+    const index = [...fleets].sort().indexOf(loc.fleetId);
+    letters.set(placeKey(loc), String.fromCharCode(65 + (index % 26)));
+  }
+  return letters;
+}
 
 const without = (plan: Plan, key: string): Plan => Object.fromEntries(Object.entries(plan).filter(([k]) => k !== key));
 
-const entry = (plan: Plan, loc: Pick<CabLocation, "city" | "state">): PlanItem =>
-  plan[placeKey(loc)] ?? { key: placeKey(loc), city: loc.city, state: loc.state, count: 0, fixedIds: [], excludeIds: [] };
+const entry = (plan: Plan, loc: Place): PlanItem =>
+  plan[placeKey(loc)] ?? { key: placeKey(loc), fleetId: loc.fleetId ?? null, city: loc.city, state: loc.state, count: 0, fixedIds: [], excludeIds: [] };
 
 export { without as withoutPlace };
 
@@ -74,6 +100,7 @@ export function planToRequest(plan: Plan, extra: Pick<CabPickRequest, "vehicleTy
   const locations: CabPickRequestLocation[] = items.map((p) => ({
     city: p.city,
     state: p.state,
+    ...(p.fleetId ? { fleetId: p.fleetId } : {}),
     count: p.count,
     ...(p.fixedIds.length ? { fixedIds: p.fixedIds } : {}),
     ...(p.excludeIds.length ? { excludeIds: p.excludeIds } : {}),

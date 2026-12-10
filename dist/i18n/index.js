@@ -1034,6 +1034,7 @@ var en_default = {
     },
     typeCount: "{type}: {count}",
     otherArea: "Other locations",
+    fleet: "Fleet {letter}",
     vehicleTypeLabel: "Vehicle type",
     vehicleTypePlaceholder: "Select the vehicle type"
   },
@@ -2193,6 +2194,7 @@ var hi_default = {
     },
     typeCount: "{type}: {count}",
     otherArea: "\u0926\u0942\u0938\u0930\u0940 \u091C\u0917\u0939\u0947\u0902",
+    fleet: "\u092B\u093C\u094D\u0932\u0940\u091F {letter}",
     vehicleTypeLabel: "\u0935\u093E\u0939\u0928 \u0915\u093E \u092A\u094D\u0930\u0915\u093E\u0930",
     vehicleTypePlaceholder: "\u0935\u093E\u0939\u0928 \u0915\u093E \u092A\u094D\u0930\u0915\u093E\u0930 \u091A\u0941\u0928\u0947\u0902"
   },
